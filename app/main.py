@@ -9,12 +9,10 @@ from app.database import engine, Base
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Startup: ساخت پوشه گزارش‌ها و دیتابیس
     os.makedirs(settings.REPORTS_DIR, exist_ok=True)
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
     yield
-    # Shutdown
 
 app = FastAPI(
     title=settings.APP_NAME,
@@ -34,6 +32,6 @@ app.add_middleware(
 setup_exception_handlers(app)
 app.include_router(api_router, prefix="/api/v1")
 
-@app.get("/health")
+@app.get("/health", tags=["⚙️ ۰. وضعیت سیستم"], summary="🩺 تست سلامت سرور")
 async def health_check():
     return {"status": "healthy", "app": settings.APP_NAME, "version": settings.APP_VERSION}
