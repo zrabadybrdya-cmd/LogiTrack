@@ -42,7 +42,7 @@ async def serve_beautiful_website():
         <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.0.0/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
         <style> body { font-family: 'Vazirmatn', sans-serif; background-color: #f3f4f6; } </style>
     </head>
-    <body class="text-gray-800">
+    <body class="text-blue-800">
         <!-- نوار بالا -->
         <nav class="bg-blue-900 text-white p-4 shadow-lg">
             <div class="container mx-auto flex justify-between items-center">
@@ -60,31 +60,31 @@ async def serve_beautiful_website():
             <div class="bg-white rounded-2xl shadow-xl overflow-hidden flex flex-col md:flex-row">
                 <div class="p-10 md:w-1/2 flex flex-col justify-center">
                     <h2 class="text-4xl font-extrabold text-blue-900 mb-4">سامانه مدیریت انبار!</h2>
-                    <p class="text-lg text-gray-600 mb-8 leading-relaxed">
+                    <p class="text-lg text-black-600 mb-8 leading-relaxed">
                         سامانه هوشمند LogiTrack با استفاده از الگوریتم‌های پیشرفته، مرسولات شما را به صورت خودکار به رانندگان تخصیص داده و از اتمام موجودی انبارهای شما جلوگیری می‌کند.
                     </p>
                     <div class="flex gap-4">
-                        <a href="/docs" class="bg-blue-600 hover:bg-blue-500 text-white px-6 py-3 rounded-lg font-bold shadow-lg transition">تست سیستم (API) 🚀</a>
-                        <a href="/redoc" class="bg-gray-200 hover:bg-gray-300 text-gray-800 px-6 py-3 rounded-lg font-bold shadow transition">مستندات مهندسی 📄</a>
+                        <a href="/docs" class="bg-red-600 hover:bg-blue-500 text-white px-6 py-3 rounded-lg font-bold shadow-lg transition">تست سیستم (API) 🚀</a>
+                        <a href="/redoc" class="bg-black-200 hover:bg-gray-300 text-gray-800 px-6 py-3 rounded-lg font-bold shadow transition">مستندات مهندسی 📄</a>
                     </div>
                 </div>
                 <div class="md:w-1/2 bg-blue-100 flex items-center justify-center p-10">
                     <div class="grid grid-cols-2 gap-4 w-full">
                         <div class="bg-white p-6 rounded-xl shadow-md text-center border-b-4 border-blue-500">
                             <div class="text-4xl mb-2">🤖</div>
-                            <h3 class="font-bold text-gray-800">تخصیص هوشمند</h3>
+                            <h3 class="font-bold text-yellow-800">تخصیص هوشمند</h3>
                         </div>
                         <div class="bg-white p-6 rounded-xl shadow-md text-center border-b-4 border-red-500">
                             <div class="text-4xl mb-2">🚨</div>
-                            <h3 class="font-bold text-gray-800">هشدار موجودی</h3>
+                            <h3 class="font-bold text-yellow-800">هشدار موجودی</h3>
                         </div>
                         <div class="bg-white p-6 rounded-xl shadow-md text-center border-b-4 border-green-500">
                             <div class="text-4xl mb-2">📊</div>
-                            <h3 class="font-bold text-gray-800">گزارش‌گیری سریع</h3>
+                            <h3 class="font-bold text-yellow-800">گزارش‌گیری سریع</h3>
                         </div>
                         <div class="bg-white p-6 rounded-xl shadow-md text-center border-b-4 border-purple-500">
                             <div class="text-4xl mb-2">🛡️</div>
-                            <h3 class="font-bold text-gray-800">امنیت لایه‌ای</h3>
+                            <h3 class="font-bold text-yellow-800">امنیت لایه‌ای</h3>
                         </div>
                     </div>
                 </div>
