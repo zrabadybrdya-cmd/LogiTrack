@@ -56,4 +56,3 @@ class AuthService:
         if not user:
             raise NotFoundError("کاربر", user_id)
         return user
-    
