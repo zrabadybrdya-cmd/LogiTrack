@@ -51,4 +51,4 @@ class ReportService:
                 }
                 for item in low_stock
             ],
-        }
+        }  
