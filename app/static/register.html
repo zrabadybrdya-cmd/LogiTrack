@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ثبت‌نام | LogiTrack</title>
+<link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.0.0/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+<style>
+  :root{
+    --navy-900:#0c1e3a;
+    --navy-800:#122a52;
+    --navy-700:#1e3a8a;
+    --amber:#f5a524;
+    --amber-dim:#c9820f;
+    --green:#22c55e;
+    --red:#ef4444;
+    --ink:#0f172a;
+    --muted:#64748b;
+    --line:#e2e8f0;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Vazirmatn',sans-serif;
+    min-height:100vh;
+    display:flex;
+    background:#f8fafc;
+  }
+  .stage{
+    display:flex;
+    width:100%;
+    min-height:100vh;
+  }
+  .brand-panel{
+    flex:1 1 46%;
+    background:radial-gradient(circle at 20% 15%, var(--navy-800), var(--navy-900) 70%);
+    color:#fff;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    padding:48px;
+    position:relative;
+    overflow:hidden;
+  }
+  .brand-mark{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:1.4rem;
+    font-weight:800;
+    z-index:2;
+  }
+  .brand-mark .badge{
+    font-size:0.7rem;
+    background:rgba(255,255,255,.12);
+    padding:4px 10px;
+    border-radius:999px;
+    font-weight:600;
+  }
+  .brand-copy{
+    z-index:2;
+    max-width:420px;
+  }
+  .brand-copy h1{
+    font-size:1.9rem;
+    font-weight:800;
+    line-height:1.5;
+    margin-bottom:14px;
+  }
+  .brand-copy p{
+    color:#b8c4dc;
+    line-height:1.9;
+    font-size:0.95rem;
+  }
+  .route-wrap{
+    position:absolute;
+    inset:0;
+    z-index:1;
+    opacity:.9;
+  }
+  .route-svg{width:100%;height:100%}
+  .route-path{
+    fill:none;
+    stroke:rgba(245,165,36,.35);
+    stroke-width:2;
+    stroke-dasharray:6 10;
+    animation:dash 3.5s linear infinite;
+  }
+  @keyframes dash{ to { stroke-dashoffset:-160; } }
+  .node{ fill:#fff; opacity:.85 }
+  .node.origin{ fill:var(--amber) }
+  .node.dest{ fill:var(--green) }
+  .parcel{
+    position:absolute;
+    font-size:22px;
+    offset-path: path('M 60 470 C 180 380, 220 260, 340 210 S 480 120, 560 70');
+    animation: travel 6s ease-in-out infinite;
+    z-index:2;
+  }
+  @keyframes travel{
+    0%{ offset-distance:0%; opacity:0 }
+    8%{ opacity:1 }
+    92%{ opacity:1 }
+    100%{ offset-distance:100%; opacity:0 }
+  }
+  .foot-note{
+    z-index:2;
+    color:#7c8db0;
+    font-size:.8rem;
+  }
+  .form-panel{
+    flex:1 1 54%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:32px;
+  }
+  .form-card{
+    width:100%;
+    max-width:400px;
+  }
+  .form-card h2{
+    font-size:1.5rem;
+    font-weight:800;
+    color:var(--ink);
+    margin-bottom:6px;
+  }
+  .form-card .sub{
+    color:var(--muted);
+    font-size:.9rem;
+    margin-bottom:32px;
+  }
+  .field{
+    margin-bottom:18px;
+  }
+  .field label{
+    display:block;
+    font-size:.85rem;
+    font-weight:600;
+    color:var(--ink);
+    margin-bottom:6px;
+  }
+  .input-wrap{
+    position:relative;
+  }
+  .input-wrap input, .input-wrap select{
+    width:100%;
+    padding:12px 14px;
+    padding-left:42px;
+    border:1.5px solid var(--line);
+    border-radius:10px;
+    font-family:inherit;
+    font-size:.95rem;
+    transition:border-color .15s, box-shadow .15s;
+    background:#fff;
+  }
+  .input-wrap input:focus, .input-wrap select:focus{
+    outline:none;
+    border-color:var(--navy-700);
+    box-shadow:0 0 0 3px rgba(30,58,138,.12);
+  }
+  .toggle-eye{
+    position:absolute;
+    left:10px;
+    top:50%;
+    transform:translateY(-50%);
+    background:none;
+    border:none;
+    cursor:pointer;
+    font-size:1rem;
+    color:var(--muted);
+    padding:4px;
+  }
+  .submit-btn{
+    width:100%;
+    padding:13px;
+    border:none;
+    border-radius:10px;
+    background:var(--navy-700);
+    color:#fff;
+    font-family:inherit;
+    font-weight:700;
+    font-size:.95rem;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    transition:background .15s, transform .1s;
+  }
+  .submit-btn:hover:not(:disabled){ background:#16306e; }
+  .submit-btn:active:not(:disabled){ transform:scale(.99); }
+  .submit-btn:disabled{ opacity:.7; cursor:not-allowed; }
+  .spinner{
+    width:16px;height:16px;
+    border:2px solid rgba(255,255,255,.4);
+    border-top-color:#fff;
+    border-radius:50%;
+    animation:spin .7s linear infinite;
+    display:none;
+  }
+  @keyframes spin{ to{ transform:rotate(360deg) } }
+  .alert{
+    display:none;
+    background:#fef2f2;
+    border:1px solid #fecaca;
+    color:#b91c1c;
+    padding:10px 14px;
+    border-radius:10px;
+    font-size:.85rem;
+    margin-bottom:18px;
+    line-height:1.7;
+  }
+  .alert.success{
+    background:#f0fdf4;
+    border-color:#bbf7d0;
+    color:#15803d;
+  }
+  .alert.show{ display:block; }
+  
+  .login-link-box{
+    margin-top:20px;
+    text-align:center;
+  }
+  .login-link-box p{
+    font-size:.85rem;
+    color:var(--muted);
+    margin-bottom:10px;
+  }
+  .login-link{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:100%;
+    padding:10px;
+    border:1.5px solid var(--line);
+    border-radius:10px;
+    color:var(--ink);
+    font-weight:700;
+    text-decoration:none;
+    transition:background .15s;
+  }
+  .login-link:hover{
+    background:#f8fafc;
+  }
+ 
+  @media (max-width: 860px){
+    .stage{ flex-direction:column; }
+    .brand-panel{ flex:none; padding:32px 24px; min-height:220px; }
+    .brand-copy h1{ font-size:1.4rem; }
+    .brand-copy p{ display:none; }
+    .parcel{ display:none; }
+    .form-panel{ padding:28px 20px; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .route-path, .parcel{ animation:none !important; }
+  }
+</style>
+</head>
+<body>
+ 
+<div class="stage">
+  <div class="brand-panel">
+    <div class="brand-mark">📦 LogiTrack <span class="badge">نسخه 2.0</span></div>
+ 
+    <div class="route-wrap">
+      <svg class="route-svg" viewBox="0 0 620 620" preserveAspectRatio="xMidYMid slice">
+        <path class="route-path" d="M 60 470 C 180 380, 220 260, 340 210 S 480 120, 560 70"/>
+        <circle class="node origin" cx="60" cy="470" r="6"/>
+        <circle class="node" cx="340" cy="210" r="4"/>
+        <circle class="node dest" cx="560" cy="70" r="6"/>
+      </svg>
+      <div class="parcel">🚚</div>
+    </div>
+ 
+    <div class="brand-copy">
+      <h1>به جمع LogiTrack بپیوندید.</h1>
+      <p>برای استفاده از امکانات سیستم، ابتدا حساب کاربری خود را ایجاد کنید. توجه: ثبت‌نام اولیه فقط یک بار امکان‌پذیر است.</p>
+    </div>
+ 
+    <div class="foot-note">© سامانه هوشمند لجستیک LogiTrack</div>
+  </div>
+ 
+  <div class="form-panel">
+    <div class="form-card">
+      <h2>ثبت‌نام در سیستم</h2>
+      <p class="sub">اطلاعات خود را برای ساخت حساب کاربری وارد کنید</p>
+ 
+      <div id="alertBox" class="alert" role="alert"></div>
+ 
+      <form id="registerForm" novalidate>
+        <div class="field">
+          <label for="username">نام کاربری</label>
+          <div class="input-wrap">
+            <input type="text" id="username" name="username" autocomplete="username" required>
+          </div>
+        </div>
+        
+        <div class="field">
+          <label for="email">ایمیل</label>
+          <div class="input-wrap">
+            <input type="email" id="email" name="email" autocomplete="email" required>
+          </div>
+        </div>
+ 
+        <div class="field">
+          <label for="password">رمز عبور</label>
+          <div class="input-wrap">
+            <input type="password" id="password" name="password" autocomplete="new-password" required minlength="8">
+            <button type="button" class="toggle-eye" id="toggleEye" aria-label="نمایش رمز عبور">👁️</button>
+          </div>
+        </div>
+        
+        <div class="field">
+          <label for="role">نوع کاربر</label>
+          <div class="input-wrap">
+            <select id="role" name="role" required>
+              <option value="admin">ادمین (Admin)</option>
+              <option value="driver">راننده (Driver)</option>
+            </select>
+          </div>
+        </div>
+ 
+        <button type="submit" class="submit-btn" id="submitBtn">
+          <span class="spinner" id="spinner"></span>
+          <span id="btnText">ثبت‌نام</span>
+        </button>
+      </form>
+      
+      <div class="login-link-box">
+        <p>از قبل حساب کاربری دارید؟</p>
+        <a href="/login" class="login-link">🔐 بازگشت به ورود</a>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+<script>
+  const API_BASE = window.location.origin;
+  // استفاده از endpoint اولین ادمین که در بک‌اند وجود دارد
+  const REGISTER_URL = API_BASE + '/api/v1/auth/register/first-admin';
+ 
+  const form = document.getElementById('registerForm');
+  const alertBox = document.getElementById('alertBox');
+  const submitBtn = document.getElementById('submitBtn');
+  const spinner = document.getElementById('spinner');
+  const btnText = document.getElementById('btnText');
+  const toggleEye = document.getElementById('toggleEye');
+  const passwordInput = document.getElementById('password');
+ 
+  toggleEye.addEventListener('click', () => {
+    const isPwd = passwordInput.type === 'password';
+    passwordInput.type = isPwd ? 'text' : 'password';
+    toggleEye.textContent = isPwd ? '🙈' : '👁️';
+    toggleEye.setAttribute('aria-label', isPwd ? 'مخفی کردن رمز عبور' : 'نمایش رمز عبور');
+  });
+ 
+  function showAlert(message, type) {
+    alertBox.textContent = message;
+    alertBox.className = 'alert show' + (type === 'success' ? ' success' : '');
+  }
+ 
+  function setLoading(isLoading) {
+    submitBtn.disabled = isLoading;
+    spinner.style.display = isLoading ? 'inline-block' : 'none';
+    btnText.textContent = isLoading ? 'در حال ثبت‌نام...' : 'ثبت‌نام';
+  }
+ 
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    alertBox.className = 'alert';
+ 
+    const username = document.getElementById('username').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const password = passwordInput.value;
+    const role = document.getElementById('role').value;
+ 
+    if (!username || !email || !password) {
+      showAlert('لطفاً تمام فیلدها را پر کنید.', 'error');
+      return;
+    }
+ 
+    setLoading(true);
+ 
+    try {
+      const res = await fetch(REGISTER_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, email, password, role })
+      });
+ 
+      const data = await res.json().catch(() => ({}));
+ 
+      if (!res.ok) {
+        const msg = data.detail || 'ثبت‌نام ناموفق بود. لطفاً دوباره تلاش کنید.';
+        showAlert(msg, 'error');
+        setLoading(false);
+        return;
+      }
+ 
+      showAlert('ثبت‌نام موفقیت‌آمیز بود! در حال انتقال به صفحه ورود...', 'success');
+ 
+      setTimeout(() => {
+        window.location.href = '/login';
+      }, 1500);
+ 
+    } catch (err) {
+      showAlert('خطا در برقراری ارتباط با سرور. اتصال اینترنت را بررسی کنید.', 'error');
+      setLoading(false);
+    }
+  });
+</script>
+ 
+</body>
+</html>
