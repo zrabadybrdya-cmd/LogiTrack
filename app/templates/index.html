@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LogiTrack - سامانه هوشمند مدیریت باربری</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: Tahoma, sans-serif; }
+        body { background-color: #f4f6f9; color: #111111; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; }
+        .auth-container { width: 100%; max-width: 420px; padding: 35px 30px; background-color: #ffffff; border: 3px solid #002f6c; border-radius: 12px; box-shadow: 0 6px 16px rgba(0, 47, 108, 0.15); }
+        .dashboard { display: none; width: 100%; max-width: 980px; background-color: #ffffff; border: 3px solid #002f6c; border-radius: 12px; padding: 30px; box-shadow: 0 6px 20px rgba(0, 47, 108, 0.2); }
+        .brand-title { text-align: center; color: #002f6c; margin-bottom: 25px; font-size: 26px; font-weight: bold; }
+        .form-box { display: none; } .form-box.active { display: block; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 6px; font-size: 14px; font-weight: bold; color: #333; }
+        .form-group input, .form-group select { width: 100%; padding: 10px; border: 2px solid #cccccc; border-radius: 6px; font-size: 14px; outline: none; background-color: #fafafa; }
+        .btn-submit { width: 100%; padding: 12px; background-color: #e31837; color: #ffffff; border: none; border-radius: 6px; font-size: 16px; cursor: pointer; font-weight: bold; }
+        .btn-submit:hover { background-color: #c4122d; }
+        .section-box { background: #fafafa; padding: 20px; border-radius: 8px; border: 1px solid #ddd; margin-bottom: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; background: #ffffff; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: center; font-size: 14px; }
+        th { background-color: #002f6c; color: white; }
+        .logout-btn { background-color: #555; color: white; padding: 8px 15px; border: none; border-radius: 4px; cursor: pointer; float: left; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    </style>
+</head>
+<body>
+
+<!-- بخش ورود و ثبت نام -->
+<div class="auth-container" id="authSection">
+    <div class="brand-title">LogiTrack</div>
+    <div id="loginBox" class="form-box active">
+        <form id="formLogin">
+            <div class="form-group"><label>نام کاربری یا ایمیل</label><input type="text" id="loginUsername" required placeholder="admin یا نام کاربری شما"></div>
+            <div class="form-group"><label>رمز عبور</label><input type="password" id="loginPassword" required></div>
+            <button type="submit" class="btn-submit">ورود به حساب</button>
+        </form>
+        <div class="toggle-text" style="text-align:center; margin-top:10px;">حساب کاربری ندارید؟ <span style="color:#002f6c; font-weight:bold; cursor:pointer;" onclick="switchForm('register')">ثبت‌نام</span></div>
+        <div id="loginMessage" class="message-box" style="color:red; text-align:center; margin-top:10px;"></div>
+    </div>
+
+    <div id="registerBox" class="form-box">
+        <form id="formRegister">
+            <div class="form-group"><label>نام و نام خانوادگی</label><input type="text" id="regName" required></div>
+            <div class="form-group"><label>ایمیل</label><input type="email" id="regEmail" required></div>
+            <div class="form-group"><label>نام کاربری اختصاصی</label><input type="text" id="regUsername" required></div>
+            <div class="form-group">
+                <label>نوع صنف / نقش</label>
+                <select id="regRole" required>
+                    <option value="driver">🚚 راننده باربری</option>
+                    <option value="shop_owner">🏪 مسئول فروشگاه (خریدار بار)</option>
+                </select>
+            </div>
+            <div class="form-group"><label>رمز عبور</label><input type="password" id="regPassword" required></div>
+            <button type="submit" class="btn-submit">ایجاد حساب کاربری</button>
+        </form>
+        <div class="toggle-text" style="text-align:center; margin-top:10px;">حساب دارید؟ <span style="color:#002f6c; font-weight:bold; cursor:pointer;" onclick="switchForm('login')">وارد شوید</span></div>
+        <div id="registerMessage" class="message-box" style="color:green; text-align:center; margin-top:10px;"></div>
+    </div>
+</div>
+
+<!-- ==================== پنل نظارتی ادمین (برج مراقبت ارشد) ==================== -->
+<div class="dashboard" id="adminDashboard">
+    <button class="logout-btn" onclick="logout()">خروج</button>
+    <h2>🎯 پنل فرماندهی و مدیریت محصولات ادمین</h2>
+    
+    <div class="grid-2" style="margin-top:20px;">
+        <!-- بخش ثبت محصول توسط ادمین -->
+        <div class="section-box">
+            <h3>📦 ثبت محصول جدید کالا</h3>
+            <div class="form-group" style="margin-top:10px;"><label>نام کالا</label><input type="text" id="prodName" placeholder="مثلا: نوشابه خانواده کوکا"></div>
+            <div class="form-group"><label>دسته بندی</label><input type="text" id="prodCat" placeholder="مثلا: نوشیدنی"></div>
+            <div class="form-group"><label>قیمت مصوب</label><input type="text" id="prodPrice" placeholder="مثلا: ۱۸,۰۰۰ تومان"></div>
+            <button class="btn-submit" onclick="addProduct()">ثبت و انتشار محصول در بازار</button>
+        </div>
+        
+        <!-- لیست کل محصولات سیستم -->
+        <div class="section-box">
+            <h3>📜 لیست محصولات موجود در سیستم</h3>
+            <table>
+                <thead><tr><th>شناسه</th><th>نام کالا</th><th>دسته</th><th>قیمت</th></tr></thead>
+                <tbody id="adminProductsTable"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- تاریخچه جامع کل بارهای سیستم برای ادمین -->
+    <div class="section-box">
+        <h3>📊 تاریخچه جامع و وضعیت کل بارهای خریداری‌شده سیستم</h3>
+        <table>
+            <thead><tr><th>مغازه‌دار خریدار</th><th>محصول سفارش داده شده</th><th>تعداد باکس</th><th>راننده جابجا کننده</th><th>وضعیت ترابری هوشمند</th></tr></thead>
+            <tbody id="adminAllOrdersTable"></tbody>
+        </table>
+    </div>
+</div>
+
+<!-- ==================== پنل مسئول فروشگاه ==================== -->
+<div class="dashboard" id="storeDashboard">
+    <button class="logout-btn" onclick="logout()">خروج</button>
+    <h2 id="storeWelcome">پنل مسئول فروشگاه</h2>
+    <div class="grid-2" style="margin-top:20px;">
+        <div class="section-box">
+            <h3>🏪 پروفایل مسئول فروشگاه</h3>
+            <div class="form-group" style="margin-top:10px;"><label>نام مسئول</label><input type="text" id="stoName"></div>
+            <div class="form-group"><label>تلفن تماس مغازه</label><input type="text" id="stoPhone"></div>
+            <button class="btn-submit" onclick="updateUserProfile('store')">ویرایش اطلاعات پروفایل</button>
+        </div>
+        <div class="section-box">
+            <h3>🛒 خرید بار از کاتالوگ محصولات مصوب ادمین</h3>
+            <div class="form-group" style="margin-top:10px;">
+                <label>انتخاب محصول</label>
+                <select id="cargoItemSelect"></select> <!-- منوی کشویی هوشمند محصولات ادمین -->
+            </div>
+            <div class="form-group"><label>تعداد باکس / مقدار</label><input type="number" id="cargoCount" value="1"></div>
+            <button class="btn-submit" onclick="buyCargo()" style="background-color:#28a745;">ثبت درخواست و توزیع هوشمند</button>
+            <h3 style="margin-top:20px;">📜 تاریخچه بارهای خریداری شده مغازه شما</h3>
+            <table>
+                <thead><tr><th>نام کالا</th><th>تعداد</th><th>راننده تخصیص یافته</th><th>وضعیت</th></tr></thead>
+                <tbody id="storeHistoryTable"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== پنل راننده ==================== -->
+<div class="dashboard" id="driverDashboard">
+    <button class="logout-btn" onclick="logout()">خروج</button>
+    <h2 id="driverWelcome">پنل راننده</h2>
+    <div class="grid-2" style="margin-top:20px;">
+        <div class="section-box">
+            <h3>👤 مشخصات فردی و تنظیمات ماشین/کارت</h3>
+            <div class="form-group" style="margin-top:10px;"><label>نام راننده</label><input type="text" id="drvName"></div>
+            <div class="form-group"><label>شماره همراه</label><input type="text" id="drvPhone"></div>
+            <div class="form-group"><label>⚙️ اطلاعات و پلاک ماشین</label><input type="text" id="drvVehicle"></div>
+            <div class="form-group"><label>💳 شماره کارت بانکی (جهت تسویه)</label><input type="text" id="drvCard"></div>
+            <button class="btn-submit" onclick="updateUserProfile('driver')">ویرایش و ذخیره اطلاعات</button>
+        </div>
+        <div class="section-box">
+            <h3>📜 تاریخچه خدمات و بارهای تخصیص یافته</h3>
+            <table>
+                <thead><tr><th>شرح ماموریت هوشمند</th><th>تاریخ</th><th>وضعیت</th></tr></thead>
+                <tbody id="driverHistoryTable"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    let currentUser = {};
+
+    function switchForm(type) {
+        if(type === 'register') {
+            document.getElementById('loginBox').classList.remove('active');
+            document.getElementById('registerBox').classList.add('active');
+        } else {
+            document.getElementById('registerBox').classList.remove('active');
+            document.getElementById('loginBox').classList.add('active');
+        }
+    }
+
+    document.getElementById('formLogin').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const response = await fetch('http://127.0.0.1:8000/api/v1/auth/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username_or_email: document.getElementById('loginUsername').value, password: document.getElementById('loginPassword').value })
+        });
+        const data = await response.json();
+        
+        if (response.ok) {
+            currentUser = data;
+            document.getElementById('authSection').style.display = 'none';
+            
+            if (data.role === 'admin') {
+                document.getElementById('adminDashboard').style.display = 'block';
+                loadAdminProducts();
+                loadAdminOverview();
+            } else if (data.role === 'driver') {
+                document.getElementById('driverDashboard').style.display = 'block';
+                document.getElementById('driverWelcome').innerText = `پنل راننده: ${data.name}`;
+                document.getElementById('drvName').value = data.name;
+                document.getElementById('drvPhone').value = data.profile.phone;
+                document.getElementById('drvVehicle').value = data.profile.vehicle_info;
+                document.getElementById('drvCard').value = data.profile.card_number;
+                loadDriverHistory();
+            } else if (data.role === 'shop_owner') {
+                document.getElementById('storeDashboard').style.display = 'block';
+                document.getElementById('storeWelcome').innerText = `پنل مسئول فروشگاه: ${data.name}`;
+                document.getElementById('stoName').value = data.name;
+                document.getElementById('stoPhone').value = data.profile.phone;
+                loadProductsInStoreSelect();
+                loadStoreHistory();
+            }
+        } else {
+            document.getElementById('loginMessage').innerText = data.detail || "خطا در ورود.";
+        }
+    });
+
+    // متدهای ادمین
+    async function loadAdminProducts() {
+        const res = await fetch('http://127.0.0.1:8000/api/v1/products');
+        const list = await res.json();
+        document.getElementById('adminProductsTable').innerHTML = list.map(p => `<tr><td>#${p.id}</td><td>${p.name}</td><td>${p.category}</td><td>${p.price}</td></tr>`).join('');
+    }
+
+    async function addProduct() {
+        await fetch('http://127.0.0.1:8000/api/v1/products', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                name: document.getElementById('prodName').value,
+                category: document.getElementById('prodCat').value,
+                price: document.getElementById('prodPrice').value
+            })
+        });
+        alert("محصول با موفقیت ثبت شد.");
+        loadAdminProducts();
+    }
+
+    async function loadAdminOverview() {
+        const res = await fetch('http://127.0.0.1:8000/api/v1/admin/overview');
+        const data = await res.json();
+        document.getElementById('adminAllOrdersTable').innerHTML = data.orders.map(o => `<tr><td>${o.buyer}</td><td>${o.item}</td><td>${o.count}</td><td><b>${o.driver}</b></td><td style="color:blue;">${o.status}</td></tr>`).join('');
+    }
+
+    // متدهای مسئول فروشگاه
+    async function loadProductsInStoreSelect() {
+        const res = await fetch('http://127.0.0.1:8000/api/v1/products');
+        const list = await res.json();
+        document.getElementById('cargoItemSelect').innerHTML = list.map(p => `<option value="${p.name}">${p.name} (${p.price})</option>`).join('');
+    }
+
+    async function buyCargo() {
+        const item = document.getElementById('cargoItemSelect').value;
+        const count = document.getElementById('cargoCount').value;
+        await fetch('http://127.0.0.1:8000/api/v1/store/buy-cargo', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username: currentUser.username, item, count })
+        });
+        alert("خرید بار ثبت شد و راننده به طور هوشمند تخصیص یافت.");
+        loadStoreHistory();
+    }
+
+    async function loadStoreHistory() {
+        const res = await fetch(`http://127.0.0.1:8000/api/v1/store/history/${currentUser.username}`);
+        const list = await res.json();
+        document.getElementById('storeHistoryTable').innerHTML = list.map(o => `<tr><td>${o.item}</td><td>${o.count}</td><td><b>${o.driver}</b></td><td style="color:green;">${o.status}</td></tr>`).join('');
+    }
+
+    // متدهای راننده
+    async function loadDriverHistory() {
+        const res = await fetch(`http://127.0.0.1:8000/api/v1/driver/history/${currentUser.username}`);
+        const list = await res.json();
+        document.getElementById('driverHistoryTable').innerHTML = list.map(s => `<tr><td>${s.title}</td><td>${s.date}</td><td style="color:orange;font-weight:bold;">${s.status}</td></tr>`).join('');
+    }
+
+    async function updateUserProfile(type) {
+        const payload = {
+            username: currentUser.username,
+            name: type === 'driver' ? document.getElementById('drvName').value : document.getElementById('stoName').value,
+            phone: type === 'driver' ? document.getElementById('drvPhone').value : document.getElementById('stoPhone').value,
+            vehicle_info: type === 'driver' ? document.getElementById('drvVehicle').value : "-",
+            card_number: type === 'driver' ? document.getElementById('drvCard').value : "-"
+        };
+        const res = await fetch('http://127.0.0.1:8000/api/v1/user/update-profile', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        });
+        alert((await res.json()).message);
+    }
+
+    document.getElementById('formRegister').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const response = await fetch('http://127.0.0.1:8000/api/v1/auth/register', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                name: document.getElementById('regName').value, email: document.getElementById('regEmail').value,
+                username: document.getElementById('regUsername').value, role: document.getElementById('regRole').value,
+                password: document.getElementById('regPassword').value
+            })
+        });
+        document.getElementById('registerMessage').innerText = (await response.json()).message;
+    });
+
+    function logout() { location.reload(); }
+</script>
+</body>
+</html>

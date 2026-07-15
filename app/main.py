@@ -369,7 +369,6 @@ async def serve_beautiful_website():
                         سامانه هوشمند LogiTrack با استفاده از الگوریتم‌های پیشرفته، مرسولات شما را به صورت خودکار به رانندگان تخصیص داده و از اتمام موجودی انبارهای شما جلوگیری می‌کند.
                     </p>
                     <div class="flex gap-4">
-                        <a href="/docs" class="bg-red-600 hover:bg-blue-500 text-white px-6 py-3 rounded-lg font-bold shadow-lg transition">تست سیستم (API) 🚀</a>
                         <a href="/redoc" class="bg-black-200 hover:bg-gray-300 text-gray-800 px-6 py-3 rounded-lg font-bold shadow transition">مستندات مهندسی 📄</a>
                     </div>
                 </div>
